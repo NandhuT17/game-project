@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bkom5b3xlpqc7"]
+
+[ext_resource type="Script" uid="uid://wcf4uos7kvs8" path="res://scripts/pause.gd" id="1_r8yp4"]
+[ext_resource type="FontFile" uid="uid://brbcwpwb83ylb" path="res://assets/font/From Cartoon Blocks.ttf" id="2_m0klm"]
+
+[node name="Pause" type="Control" unique_id=1321699712]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r8yp4")
+
+[node name="Pause button" type="Button" parent="." unique_id=1832861126]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 15.0
+offset_right = 52.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("2_m0klm")
+theme_override_font_sizes/font_size = 36
+text = "| |"
+
+[connection signal="pressed" from="Pause button" to="." method="_on_pause_button_pressed"]

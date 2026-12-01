@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://caolllp1vlufi" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="AudioStream" uid="uid://dhjb3hfki30b3" path="res://assets/audio/Arroz Con Pollo.mp3" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://wfj8rnwiqumy" path="res://scenes/spawner.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bkom5b3xlpqc7" path="res://scenes/pause.tscn" id="5_tbgi4"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0wfyh"]
 panorama = ExtResource("1_sugp2")
@@ -38,3 +39,5 @@ autoplay = true
 parameters/looping = true
 
 [node name="Spawner" parent="." unique_id=2020607473 instance=ExtResource("4_tbgi4")]
+
+[node name="Pause" parent="." unique_id=1321699712 instance=ExtResource("5_tbgi4")]
