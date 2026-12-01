@@ -10,5 +10,5 @@ func _ready() -> void:
 func spawn_platform(plat_position) :
 	var new_platform = scene.instantiate()
 	new_platform.platform_position.connect(spawn_platform)
-	new_platform.position = plat_position + Vector3(randi_range(-1,-2),randi_range(1,2),randi_range(-1,-2))
+	new_platform.position = plat_position + Vector3(randi_range(-1,-2),randi_range(1,2),randi_range(-2,-3))
 	add_child(new_platform)
