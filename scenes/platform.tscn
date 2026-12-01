@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://oim5ehb1wukf"]
+
+[ext_resource type="Script" uid="uid://d33ntyqauncqw" path="res://scripts/platform.gd" id="1_ba0x2"]
+[ext_resource type="AudioStream" uid="uid://cgkq2xp7e7qpu" path="res://assets/audio/Land1.wav" id="2_6f2a1"]
+[ext_resource type="AudioStream" uid="uid://dpemgb5x3ilok" path="res://assets/audio/Land2.wav" id="3_r8v6l"]
+[ext_resource type="AudioStream" uid="uid://cbixvp3jqs5j6" path="res://assets/audio/Land3.wav" id="4_pvkk7"]
+[ext_resource type="AudioStream" uid="uid://bvcm8681om4un" path="res://assets/audio/Land4.wav" id="5_1oqhx"]
+[ext_resource type="AudioStream" uid="uid://2ctdlbmm1t8u" path="res://assets/audio/Land5.wav" id="6_u5530"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4an5c"]
+albedo_color = Color(0.5343558, 0.5309472, 0.4896838, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i8di3"]
+material = SubResource("StandardMaterial3D_4an5c")
+size = Vector3(2, 0.3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rd7li"]
+size = Vector3(2, 0.3, 2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lm55j"]
+height = 0.20050049
+radius = 0.9
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_i10s6"]
+streams_count = 5
+stream_0/stream = ExtResource("2_6f2a1")
+stream_1/stream = ExtResource("3_r8v6l")
+stream_2/stream = ExtResource("4_pvkk7")
+stream_3/stream = ExtResource("5_1oqhx")
+stream_4/stream = ExtResource("6_u5530")
+
+[node name="Platform" type="Node3D" unique_id=316191637]
+script = ExtResource("1_ba0x2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1820535961]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1744252650]
+mesh = SubResource("BoxMesh_i8di3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1646853836]
+shape = SubResource("BoxShape3D_rd7li")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=381909044]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1972220709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.181427, 0)
+shape = SubResource("CylinderShape3D_lm55j")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1769672702]
+stream = SubResource("AudioStreamRandomizer_i10s6")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

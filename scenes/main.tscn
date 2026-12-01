@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cmjbfnlqlmgya"]
+
+[ext_resource type="Texture2D" uid="uid://e81aktsfwycn" path="res://assets/environment/free_-_skybox_cliffside_0.hdr" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://caolllp1vlufi" path="res://scenes/player.tscn" id="2_sugp2"]
+[ext_resource type="AudioStream" uid="uid://dhjb3hfki30b3" path="res://assets/audio/Arroz Con Pollo.mp3" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://wfj8rnwiqumy" path="res://scenes/spawner.tscn" id="4_tbgi4"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0wfyh"]
+panorama = ExtResource("1_sugp2")
+
+[sub_resource type="Sky" id="Sky_o5qli"]
+sky_material = SubResource("PanoramaSkyMaterial_0wfyh")
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+sky = SubResource("Sky_o5qli")
+glow_enabled = true
+
+[node name="main" type="Node3D" unique_id=2036707127]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1593527093]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=302226524]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=2077490750 instance=ExtResource("2_sugp2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.0091791, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1824357762]
+transform = Transform3D(-1, -2.4277462e-08, 8.398421e-08, 0, 0.9606674, 0.2777018, -8.742278e-08, 0.2777018, -0.9606674, 5.330086e-07, 2.3861432, -6.0969076)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=147727170]
+stream = ExtResource("4_jyhfs")
+volume_db = -8.0
+autoplay = true
+parameters/looping = true
+
+[node name="Spawner" parent="." unique_id=2020607473 instance=ExtResource("4_tbgi4")]
